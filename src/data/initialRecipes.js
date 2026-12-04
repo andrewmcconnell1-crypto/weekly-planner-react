@@ -1094,6 +1094,7 @@ const SERVES_BY_ID = {
   "mb-massaman-curry": 4,
   "abc-tamarind-beef-baos": 6,
   "roty-chicken-fiesta": 5,
+  "roty-saltys-taco-night": 6,
 };
 
 // Total hands-on + cooking time (minutes) for each recipe, so the whole library
