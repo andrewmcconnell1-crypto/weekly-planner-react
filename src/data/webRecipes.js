@@ -49,6 +49,7 @@ const EXTRA_TAGS = {
   "abc-creamy-chicken-risoni-soup": ["Kid-friendly"],
   "abc-tamarind-beef-baos": ["Spicy", "Leftover-friendly"],
   "roty-chicken-fiesta": ["One-pot", "Kid-friendly"],
+  "roty-saltys-taco-night": ["Spicy"],
 };
 
 function webRecipe({ id, name, category, source, sourceUrl, ingredients }) {
@@ -103,6 +104,7 @@ const TIME_BY_ID = {
   "abc-french-yoghurt-cake": 75,
   "abc-tamarind-beef-baos": 210,
   "roty-chicken-fiesta": 80,
+  "roty-saltys-taco-night": 120,
 };
 
 // When a recipe was added to the bundle, so the Recipes tab can flag and sort by
@@ -112,6 +114,7 @@ const ADDED_ON_BY_ID = {
   "abc-french-yoghurt-cake": "2026-07-25",
   "abc-tamarind-beef-baos": "2026-11-14",
   "roty-chicken-fiesta": "2026-11-23",
+  "roty-saltys-taco-night": "2026-12-04",
 };
 
 const baseWebRecipes = [
@@ -785,6 +788,39 @@ const baseWebRecipes = [
       "1 cup basmati rice",
       "2 limes",
       "1 bunch coriander",
+      "salt and pepper",
+    ],
+  }),
+  webRecipe({
+    id: "roty-saltys-taco-night",
+    name: "Salty's Signature Taco Night",
+    category: "Beef",
+    source: "Recipe of the Year",
+    sourceUrl:
+      "https://recipeoftheyear.com.au/recipes/saltys-signature-taco-night/",
+    ingredients: [
+      "500 g beef mince",
+      "150 g shiitake mushrooms",
+      "2 shallots",
+      "3 garlic cloves",
+      "1/4 tsp ground nutmeg",
+      "1 tsp garlic powder",
+      "1 tsp onion powder",
+      "1 tsp dried oregano",
+      "2 tsp ground cumin",
+      "2 tsp paprika",
+      "1/4 tsp chilli powder",
+      "5 tomatoes",
+      "1 small jar jalapeños",
+      "2 avocados",
+      "1 lemon",
+      "1 bird's eye chilli",
+      "1 bag rocket",
+      "1 carrot",
+      "1 cup grated mozzarella",
+      "300 g sour cream",
+      "12 hard taco shells",
+      "1 lime",
       "salt and pepper",
     ],
   }),
