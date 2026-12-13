@@ -3,6 +3,7 @@ import { describe, it, expect, vi, afterEach } from "vitest";
 import { render, screen, fireEvent, cleanup } from "@testing-library/react";
 
 import RecipeEditorSheet from "./RecipeEditorSheet";
+import { METHOD_NOTE } from "../utils/recipeUtils";
 
 afterEach(cleanup);
 
@@ -58,5 +59,32 @@ describe("RecipeEditorSheet — ingredient groups", () => {
     expect(
       screen.getByLabelText("Group for 1/2 cup grated parmesan").value
     ).toBe("cheese");
+  });
+});
+
+describe("RecipeEditorSheet — method visibility", () => {
+  it("shows a full method even when the recipe also has a source link", () => {
+    renderSheet({
+      recipe: {
+        ...recipe,
+        sourceUrl: "https://example.com/recipe",
+        method: "1. Mix it all together.\n2. Bake until golden.",
+      },
+    });
+
+    expect(screen.getByText(/Mix it all together/)).toBeTruthy();
+    expect(screen.getByText(/Bake until golden/)).toBeTruthy();
+  });
+
+  it("does not render the link placeholder as a method", () => {
+    renderSheet({
+      recipe: {
+        ...recipe,
+        sourceUrl: "https://example.com/recipe",
+        method: METHOD_NOTE,
+      },
+    });
+
+    expect(screen.queryByText(METHOD_NOTE)).toBeNull();
   });
 });

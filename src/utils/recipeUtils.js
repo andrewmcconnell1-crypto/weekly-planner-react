@@ -10,6 +10,11 @@ const categoryOrder = [
   "Other",
 ];
 
+// Placeholder "method" for link-based recipes that defer their steps to the
+// source page, rather than carrying a full method in the app. The recipe view
+// uses this to tell "just a link note" apart from a real, readable method.
+export const METHOD_NOTE = "Open source link for full method.";
+
 // The known recipe categories (one per recipe — the dish's main ingredient).
 export const recipeCategories = categoryOrder;
 

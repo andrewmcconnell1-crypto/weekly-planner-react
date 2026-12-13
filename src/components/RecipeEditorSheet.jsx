@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { ChevronDown, ExternalLink, Pencil, Trash2, X } from "lucide-react";
 
 import {
+  METHOD_NOTE,
   parseMethodSteps,
   recipeCategories,
   recipeProvenance,
@@ -66,8 +67,12 @@ function RecipeEditorSheet({
       ? [...recipeCategories, recipe.category]
       : recipeCategories;
 
-  // Show the method inline when the recipe carries its own (no source link).
-  const showMethod = Boolean(recipe.method) && !recipe.sourceUrl;
+  // Show the method inline whenever the recipe carries a real one. A link-based
+  // recipe whose method is just the "open the source" placeholder shows the
+  // source button instead — but a link recipe that also has a full method (some
+  // now do) still shows that method, alongside the source link for attribution.
+  const showMethod =
+    Boolean(recipe.method) && recipe.method !== METHOD_NOTE;
   const methodSteps = showMethod ? parseMethodSteps(recipe.method) : [];
 
   // Lock background scroll and close on Escape while the sheet is open.
