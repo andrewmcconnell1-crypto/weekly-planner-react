@@ -10,10 +10,9 @@
 import {
   deriveMainCategory,
   deriveRecipeTags,
+  METHOD_NOTE,
   recipeTags,
 } from "../utils/recipeUtils";
-
-const METHOD_NOTE = "Open source link for full method.";
 
 // Best-guess tags layered on top of what deriveRecipeTags infers from the name
 // and ingredients. The auto-derivation is keyword-based and misses things it

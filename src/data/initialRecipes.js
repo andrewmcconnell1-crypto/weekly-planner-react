@@ -1,10 +1,13 @@
 import { aiRecipes } from "./aiRecipes";
 import { chefRecipes } from "./chefRecipes";
 import { webRecipes } from "./webRecipes";
-import { deriveMainCategory, deriveRecipeTags } from "../utils/recipeUtils";
+import {
+  deriveMainCategory,
+  deriveRecipeTags,
+  METHOD_NOTE,
+} from "../utils/recipeUtils";
 
 const RECIPETIN_SOURCE = "RecipeTin Eats";
-const METHOD_NOTE = "Open source link for full method.";
 
 function recipe({
   id,
