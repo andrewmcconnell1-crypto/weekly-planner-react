@@ -1095,6 +1095,7 @@ const SERVES_BY_ID = {
   "abc-tamarind-beef-baos": 6,
   "roty-chicken-fiesta": 5,
   "roty-saltys-taco-night": 6,
+  "golden-diner-pancakes": 4,
 };
 
 // Total hands-on + cooking time (minutes) for each recipe, so the whole library

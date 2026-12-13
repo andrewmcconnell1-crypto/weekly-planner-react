@@ -102,6 +102,7 @@ const TIME_BY_ID = {
   "wol-kung-pao-tofu": 40,
   "abc-creamy-chicken-risoni-soup": 40,
   "abc-french-yoghurt-cake": 75,
+  "golden-diner-pancakes": 90,
   "abc-tamarind-beef-baos": 210,
   "roty-chicken-fiesta": 80,
   "roty-saltys-taco-night": 120,
@@ -115,6 +116,7 @@ const ADDED_ON_BY_ID = {
   "abc-tamarind-beef-baos": "2026-11-14",
   "roty-chicken-fiesta": "2026-11-23",
   "roty-saltys-taco-night": "2026-12-04",
+  "golden-diner-pancakes": "2026-12-13",
 };
 
 const baseWebRecipes = [
@@ -848,6 +850,47 @@ const baseWebRecipes = [
       "1 cinnamon stick",
     ],
     method: METHOD_NOTE,
+    tags: [],
+    timeMins: null,
+  },
+  // A sweet brunch-style pancake with its own full method (not a link note), so
+  // it stands alone. Like the cake above it skips webRecipe() and is marked as a
+  // dessert so it stays out of the dinner filters and shows under "Sweet".
+  {
+    id: "golden-diner-pancakes",
+    name: "Diner Pancakes with Maple-Honey Butter & Berries",
+    category: "Sweet",
+    course: "dessert",
+    source: "NYT Cooking",
+    sourceUrl: "https://archive.li/ZKVU3",
+    ingredients: [
+      "2 1/4 tsp active dry yeast (1 sachet)",
+      "2 cups plain flour",
+      "1 1/4 cups buttermilk",
+      "2 large eggs",
+      "1/4 cup neutral oil",
+      "250 g unsalted butter",
+      "1/2 cup honey",
+      "1/4 cup maple syrup",
+      "1 tsp soy sauce",
+      "400 g mixed berries",
+      "1 lemon",
+      "1/2 cup caster sugar",
+      "1 1/2 tsp cornflour",
+      "3/4 tsp bicarbonate of soda",
+      "fine salt",
+    ],
+    method: [
+      "1. Start the batter (do this first — it needs an hour): whisk the yeast with 1 cup of the flour in a bowl. Heat the buttermilk with 1/4 cup water in a small saucepan over medium-low, stirring, until just lukewarm (about 38C), ~5 min. Pour into the flour and whisk smooth. Cover and leave 1 hour — this pre-ferment gives the pancakes a deeper flavour and extra rise.",
+      "2. Meanwhile make the maple-honey butter: whisk 1/2 cup (113 g) softened butter with 3 tbsp honey, 2 tbsp maple syrup and 3/4 tsp salt until smooth. Set aside at room temperature (or chill up to a week and re-whisk before serving).",
+      "3. Make the maple-honey syrup: combine the other 1/2 cup (113 g) butter, 1/3 cup honey, 1 1/2 tbsp maple syrup, the soy sauce and 1/2 tsp salt in a small saucepan over medium-low, whisking, until the butter melts. Whisk in 1 1/2 tbsp water until emulsified, then keep warm on the lowest heat.",
+      "4. Make the berry compote: gently toss the berries with the caster sugar and cornflour until coated. Heat a large deep pan over high until very hot (a flicked drop of water sizzles instantly), add the berries and cook, stirring now and then, until the blueberries are about to pop, ~2 min. Take off the heat.",
+      "5. Heat the oven to 180C with a rack in the centre, and set a wire rack inside a baking tray on it — the pancakes finish cooking through here.",
+      "6. Finish the batter: whisk the remaining 1 cup flour with 2 tbsp sugar, the bicarb and 1/2 tsp salt. In a large bowl whisk the eggs and oil smooth, scrape in the pre-ferment, then add the dry mix. Stir gently with the whisk just until no dry streaks remain — lumpy is fine, overmixing toughens them.",
+      "7. Heat one or two small nonstick pans (13-15 cm base) over medium until very hot — nonstick means no greasing. Pour in batter to about 1 cm deep and smooth to the edges. Cook until the base is crisp and evenly golden, 2-4 min, dropping the heat if it colours too fast. Flip and cook 1-3 min more, tucking the edges in for a domed pancake.",
+      "8. Slide each pancake onto the rack in the oven to cook the centre through, 2-5 min — poke a knife into the middle to check no wet batter remains. Repeat with the rest, reheating the pan between pancakes; hold the cooked ones in the oven until all are done.",
+      "9. To serve: put a hot pancake on each plate and drench with the warm maple-honey syrup straight away. Spoon the berry compote over, then scoop the maple-honey butter on top. Zest the lemon over everything and serve immediately.",
+    ].join("\n"),
     tags: [],
     timeMins: null,
   },
