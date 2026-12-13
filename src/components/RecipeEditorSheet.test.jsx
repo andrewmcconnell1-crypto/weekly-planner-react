@@ -88,3 +88,16 @@ describe("RecipeEditorSheet — method visibility", () => {
     expect(screen.queryByText(METHOD_NOTE)).toBeNull();
   });
 });
+
+describe("RecipeEditorSheet — delete", () => {
+  it("deletes from the recipe view in one tap, without entering edit mode", () => {
+    const props = renderSheet();
+
+    // The view opens in read mode (an "Edit recipe" button is present), and the
+    // delete control is available right there rather than only inside Edit.
+    expect(screen.getByRole("button", { name: /Edit recipe/ })).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Delete" }));
+
+    expect(props.deleteRecipe).toHaveBeenCalledWith("r1");
+  });
+});
