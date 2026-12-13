@@ -52,7 +52,17 @@ const EXTRA_TAGS = {
   "roty-saltys-taco-night": ["Spicy"],
 };
 
-function webRecipe({ id, name, category, source, sourceUrl, ingredients }) {
+function webRecipe({
+  id,
+  name,
+  category,
+  source,
+  sourceUrl,
+  ingredients,
+  // Most web recipes defer the method to the source page. A few carry a full
+  // method, rewritten in our own words, so they're self-contained in the app.
+  method = METHOD_NOTE,
+}) {
   const merged = new Set([
     ...deriveRecipeTags({ name, category, ingredients }),
     ...(EXTRA_TAGS[id] || []),
@@ -65,7 +75,7 @@ function webRecipe({ id, name, category, source, sourceUrl, ingredients }) {
     source,
     sourceUrl,
     ingredients,
-    method: METHOD_NOTE,
+    method,
     tags: recipeTags.filter((tag) => merged.has(tag)),
     timeMins: null,
   };
@@ -772,6 +782,14 @@ const baseWebRecipes = [
       "2 tbsp sriracha",
       "salt and pepper",
     ],
+    method: [
+      "1. Heat the oven to 160C. Whisk the tamarind paste, brown sugar, soy sauce, sesame oil, grated garlic and ginger, cumin, smoked paprika and chilli flakes into a thick sauce.",
+      "2. Season the beef chuck with salt and pepper and sit it in a snug roasting dish or casserole. Scatter the sliced onion around it, pour over the tamarind sauce and turn to coat, then pour the beef stock around (not over) the meat.",
+      "3. Cover tightly with a lid or a double layer of foil and slow-roast 3 to 3.5 hours, turning the beef once halfway, until it shreds with a fork. If the liquid looks low at any point, add a splash of water.",
+      "4. Meanwhile make the quick pickle: thinly slice the cucumbers, toss with the rice wine vinegar, a pinch of sugar and a good pinch of salt, and leave at room temperature at least 30 min, tossing now and then. Stir the sriracha into the mayonnaise for the sauce.",
+      "5. Lift out the beef and shred it with two forks. Skim any excess fat from the dish, then toss the shredded meat back through the cooking juices so it stays glossy and moist.",
+      "6. Warm the bao buns per the packet (usually steamed 6-8 min). Fill each with tamarind beef, a few slices of pickled cucumber, a drizzle of sriracha mayo and plenty of coriander.",
+    ].join("\n"),
   }),
   webRecipe({
     id: "roty-chicken-fiesta",
@@ -792,6 +810,13 @@ const baseWebRecipes = [
       "1 bunch coriander",
       "salt and pepper",
     ],
+    method: [
+      "1. Heat the oven to 200C. In a large roasting dish, toss the chicken thighs with the olive oil, sweet paprika, finely chopped garlic, Worcestershire sauce, 1 1/2 tsp salt and a good grind of pepper until well coated.",
+      "2. Slice the capsicum and red onion and scatter them around the chicken. Spread everything in a single layer and bake, uncovered, for 40 min, until the chicken is browned and the tray is sizzling.",
+      "3. Stir the rinsed basmati rice into the tray juices around the chicken, and pour in 1 1/2 cups water (add up to 2 cups if the tray looks dry — the rice needs liquid to cook). Turn the chicken and vegetables.",
+      "4. Return to the oven for 30 min more, until the rice is tender and has soaked up the liquid and the chicken is cooked through (75C internal).",
+      "5. Rest 5-10 min, then squeeze over the juice of 1 lime and scatter with coriander. Serve with the remaining lime cut into wedges.",
+    ].join("\n"),
   }),
   webRecipe({
     id: "roty-saltys-taco-night",
@@ -825,6 +850,15 @@ const baseWebRecipes = [
       "1 lime",
       "salt and pepper",
     ],
+    method: [
+      "1. Make the taco seasoning: stir together the garlic powder, onion powder, dried oregano, cumin, paprika, chilli powder and a good pinch of salt and pepper.",
+      "2. Make the salsa: dice the tomatoes, finely chop the drained jalapeños and grate 1 garlic clove into them, then season with salt and pepper. Set aside so the flavours mingle.",
+      "3. Make the guacamole: mash the avocados with the juice of half the lemon, the finely diced bird's eye chilli and a pinch of salt — keep it a little chunky.",
+      "4. Cook the filling: brown the beef mince hard in a dry or lightly oiled pan over high heat, breaking it up, 5-6 min. Add the finely chopped shiitake, shallots and the other 2 garlic cloves and cook 3-4 min until the mushrooms soften and colour.",
+      "5. Grate in a generous pinch of nutmeg, add the taco seasoning and a splash of water, and simmer 3-4 min until the mixture is glossy and well seasoned. Taste and adjust the salt.",
+      "6. Warm the taco shells in the oven per the packet. Grate the carrot and have the rocket, mozzarella and sour cream ready in bowls.",
+      "7. Build at the table: fill each shell with the spiced beef, then top with salsa, guacamole, carrot, rocket, mozzarella and a dollop of sour cream. Serve with lime wedges.",
+    ].join("\n"),
   }),
   // A dessert — the first "Sweet" recipe. It doesn't go through webRecipe()
   // because deriveMainCategory only knows dinner categories (it would force a
