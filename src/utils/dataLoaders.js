@@ -212,7 +212,12 @@ function normaliseRecipe(recipe, index) {
 // the French Yoghurt Cake reached older accounts as an appended recipe before
 // desserts existed, so it lacked course:"dessert" and never showed under Sweet
 // or as a plannable dessert. The bump re-applies the bundle so it's classified.
-export const RECIPES_VERSION = 35;
+// v36: four recently-added link recipes (Lime Marinated Grilled Chicken,
+// Slow Roast Tamarind Beef Baos, One-Pan Chicken Fiesta, Salty's Taco Night)
+// now carry a full in-app method, rewritten in our own words, instead of only a
+// source link. They reached accounts with the link-only note, so refresh built-
+// ins to replace it with the self-contained method.
+export const RECIPES_VERSION = 36;
 
 export function mergeSavedRecipes(
   parsedRecipes,

@@ -6,7 +6,17 @@ import { deriveMainCategory, deriveRecipeTags } from "../utils/recipeUtils";
 const RECIPETIN_SOURCE = "RecipeTin Eats";
 const METHOD_NOTE = "Open source link for full method.";
 
-function recipe({ id, name, category, sourceUrl, ingredients, addedOn = null }) {
+function recipe({
+  id,
+  name,
+  category,
+  sourceUrl,
+  ingredients,
+  addedOn = null,
+  // Most link recipes defer the method to the source page. A few carry a full
+  // method, rewritten in our own words, so they're self-contained in the app.
+  method = METHOD_NOTE,
+}) {
   return {
     id,
     name,
@@ -14,7 +24,7 @@ function recipe({ id, name, category, sourceUrl, ingredients, addedOn = null }) 
     source: RECIPETIN_SOURCE,
     sourceUrl,
     ingredients,
-    method: METHOD_NOTE,
+    method,
     tags: deriveRecipeTags({ name, category, ingredients }),
     timeMins: null,
     addedOn,
@@ -956,6 +966,13 @@ const baseRecipes = [
       "1 bunch coriander",
       "salt and pepper",
     ],
+    method: [
+      "1. Make the marinade: finely grate the zest of 1 lime, then juice both limes into a bowl. Add the grated garlic, brown sugar, soy sauce, olive oil and a good grind of pepper, and whisk until the sugar dissolves.",
+      "2. If the breasts are thick, slice them in half horizontally into thin cutlets, or pound them to an even thickness between two sheets of baking paper — even thickness is what gives you juicy, evenly cooked chicken.",
+      "3. Turn the chicken through the marinade to coat. Leave 20 min at room temperature, or (much better) cover and refrigerate 3-24 hours — the longer it sits, the deeper the lime flavour.",
+      "4. Heat a grill, barbecue or heavy pan over medium-high until hot. Lift the chicken from the marinade, letting the excess drip off (a wet surface steams instead of charring), and cook 2-3 min each side until well caramelised and just cooked through (68-70C internal). The sugar in the marinade chars fast, so lower the heat if it colours too quickly.",
+      "5. Rest the chicken on a board 5 min so the juices settle, then serve scattered with roughly chopped coriander and the remaining lime cut into wedges.",
+    ].join("\n"),
   }),
 
   // Original recipes — own full method, no source link. See aiRecipes.js.
