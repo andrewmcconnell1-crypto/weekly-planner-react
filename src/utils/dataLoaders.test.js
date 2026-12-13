@@ -64,14 +64,17 @@ describe("mergeSavedRecipes", () => {
     expect(merged.find((r) => r.id === "mine-4").course).toBe("dinner");
   });
 
-  it("marks the bundled cake as the only dessert; the rest read as dinners", () => {
+  it("marks the bundled sweets as desserts; the rest read as dinners", () => {
     const merged = mergeSavedRecipes([]);
     const cake = merged.find((r) => r.id === "abc-french-yoghurt-cake");
     expect(cake.course).toBe("dessert");
-    // Only the cake is a dessert; every other bundled recipe is treated as a
-    // dinner (course "dessert" is the sole marker; anything else is a dinner).
+    // Desserts are the explicitly sweet bundled recipes; every other bundled
+    // recipe is treated as a dinner (course "dessert" is the sole marker,
+    // anything else is a dinner). Order-independent so new sweets can be added.
     const desserts = merged.filter((r) => r.course === "dessert");
-    expect(desserts.map((r) => r.id)).toEqual(["abc-french-yoghurt-cake"]);
+    expect(desserts.map((r) => r.id).sort()).toEqual(
+      ["abc-french-yoghurt-cake", "golden-diner-pancakes"].sort()
+    );
   });
 
   it("seeds the bundled recipes with metadata tags", () => {
