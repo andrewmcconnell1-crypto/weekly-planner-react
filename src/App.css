@@ -6602,6 +6602,16 @@ html[data-theme="dark"] .update-banner-button:hover {
   flex: 1;
 }
 
+/* A one-tap delete on the recipe view: compact and pushed to the left so it's
+   reachable without opening Edit, but doesn't compete with the primary actions.
+   Overrides the full-width/equal-flex footer-button defaults. */
+.sheet-footer > button.footer-delete {
+  flex: 0 0 auto;
+  width: auto;
+  margin-right: auto;
+  padding-inline: var(--space-12);
+}
+
 .with-icon {
   display: inline-flex;
   align-items: center;

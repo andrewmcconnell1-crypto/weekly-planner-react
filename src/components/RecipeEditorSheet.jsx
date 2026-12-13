@@ -488,6 +488,15 @@ function RecipeEditorSheet({
         <div className="sheet-footer">
           {mode === "view" ? (
             <>
+              <button
+                type="button"
+                className="recipe-delete-button with-icon footer-delete"
+                onClick={handleDelete}
+              >
+                <Trash2 size={16} aria-hidden="true" />
+                Delete
+              </button>
+
               <button type="button" className="secondary" onClick={requestClose}>
                 Close
               </button>
